@@ -15,7 +15,7 @@ Status: Conceptual starting point only. Not approved migrations or final schema.
 - `media` or an equivalent upload reference: optional, depending on Laravel storage design.
 
 ## 2. Relationship proposal
-- User has many portfolios (pending owner decision; could be changed to one-to-one).
+- User has one portfolio (Portfolio belongs to one user  portfolios.user_id: - Foreign key to users.id - UNIQUE constraint - NOT NULL).
 - Portfolio belongs to user.
 - Portfolio has many skills, projects, experiences, educations, certificates, and social links.
 - Portfolio may have many contact messages if the contact feature is approved.
