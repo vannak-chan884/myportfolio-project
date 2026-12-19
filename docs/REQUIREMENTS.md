@@ -8,6 +8,10 @@ Status: Initial proposal — owner approval required.
 - Render a public portfolio page for published portfolios.
 - Keep each user's private management area and data isolated from other users.
 - Support responsive layouts for desktop and mobile.
+- Each registered account can own exactly one portfolio.
+- Admin Dashboard is included in MVP.
+- Public portfolio pages must support SEO.
+- Subscription and payment features are excluded from MVP.
 
 ## 2. Proposed MVP features
 
