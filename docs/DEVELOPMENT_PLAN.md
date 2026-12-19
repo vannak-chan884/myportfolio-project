@@ -1,6 +1,7 @@
 # Development Plan
 
 Status: Proposed sequence. Work starts only after owner confirms scope and decisions.
+បន្ថែម Admin Dashboard និង SEO ជា Development Tasks ក្នុង MVP ហើយដាក់ Subscription នៅ Future Roadmap។
 
 ## Phase 0 — Discovery and setup
 - [ ] Confirm MVP scope and unresolved questions.
