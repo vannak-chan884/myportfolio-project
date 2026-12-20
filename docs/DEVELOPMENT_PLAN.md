@@ -14,8 +14,8 @@ Updated for decisions D-001, D-003, D-005, D-005a, D-006, D-007 and D-008.
 - [ ] Inspect existing repository files before creating application code.
 - [ ] Agree coding standards and branch strategy.
 - [x] SEO rendering approach compared and decided: Laravel server-rendered public pages (D-005a).
-- [ ] Define and get approval for the admin permission matrix and role representation (D-006).
-- [ ] Define account status values and their effects (D-006).
+- [x] Define and get approval for the admin permission matrix and role representation (D-009).
+- [x] Define account status values and their effects (D-009).
 - [ ] Approve the field-level schema, including SEO fields and the account status field.
 - [ ] Align `ARCHITECTURE.md` and `API_DOCUMENTATION.md` with D-003, D-005 and D-006.
 
@@ -33,7 +33,7 @@ Updated for decisions D-001, D-003, D-005, D-005a, D-006, D-007 and D-008.
 - [ ] Password reset.
 - [ ] Authorization policies and ownership tests.
 - [ ] Single-portfolio rule: UNIQUE `portfolios.user_id`, creation flow, and tests for the one-per-user rule.
-- [ ] Admin role and backend authorization (per the approved permission matrix), with tests that non-admins are denied.
+- [ ] Admin role and backend authorization (per D-009), with tests that non-admins are denied.
 - [ ] Account status enforcement (per the approved definition).
 
 ## Phase 3 — Portfolio management
@@ -60,7 +60,7 @@ Public pages are server-rendered by Laravel (D-005a).
 - [ ] Tests that drafts and unpublished portfolios are excluded from public pages, metadata and the sitemap.
 
 ## Phase 5 — Admin Dashboard (MVP, D-006)
-Starts only after the admin permission matrix is approved.
+Admin permission matrix approved (D-009). Includes a minimal admin audit log.
 - [ ] Dashboard Overview.
 - [ ] User Management.
 - [ ] Portfolio Management.

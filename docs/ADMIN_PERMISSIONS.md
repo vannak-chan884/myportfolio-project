@@ -1,6 +1,6 @@
 # Admin Permissions and Account Status — Proposal
 
-Status: PROPOSED (D-009). Nothing here is approved. Required by D-006 before any admin implementation.
+Status: APPROVED as D-009 on 2026-12-20 (owner accepted all recommendations except email verification, which remains open). Required by D-006 before any admin implementation.
 Date: 2026-12-20
 
 ## 1. Scope
@@ -67,7 +67,9 @@ Rationale for "no editing user content": admins moderate (unpublish, suspend) bu
 ## 6. Dashboard Overview content (proposed)
 Aggregate figures derived from existing tables, no new tables needed: total users, active vs suspended users, portfolios by state (draft/published), recent registrations. Exact widgets to be confirmed.
 
-## 7. Decisions needed from the owner
+## 7. Decisions (approved 2026-12-20 unless noted)
+Items 1 to 6 approved as recommended. Item 7 remains open.
+
 1. Approve the three roles and single Admin role (no super-admin in MVP)?
 2. Approve `role` column on `users` for storage?
 3. Approve statuses `active` and `suspended`, and that suspension hides the portfolio and blocks login?

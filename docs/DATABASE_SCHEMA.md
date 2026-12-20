@@ -43,9 +43,10 @@ Admin access (D-006) is a deliberate, separately authorized exception to normal 
 ## 5. Decision-driven data needs (PROPOSED, field details pending approval)
 
 ### 5.1 Account status and admin role (D-006)
-- `users` needs a way to represent account status (for Account Status Management). The status values and their effects are not yet defined.
-- `users` needs a way to identify administrators. Whether this is a column or a separate roles structure is not decided.
-- Whether admin actions need an audit trail is not decided.
+Approved in D-009 (conceptual, field details still subject to schema approval):
+- `users.status`: `active` / `suspended` (a `pending` value only if email verification is required).
+- `users.role`: `user` / `admin`.
+- An admin audit log table (proposed name `admin_audit_logs`): who (admin user), action, target type and id, timestamp. Minimal fields only; no secrets or content copies.
 
 ### 5.2 SEO data (D-005)
 Public pages need metadata (title, description), canonical URL, Open Graph data, and structured data, and the sitemap must include only published portfolios. Possible storage, all pending approval:
@@ -70,10 +71,9 @@ Still open:
 - How should image/media records be modeled?
 - Should section ordering and section visibility be stored in a separate table or portfolio settings?
 - When is the single portfolio created (at registration or on first use), and what is the initial slug?
-- Which account status values exist, and how do they affect portfolio visibility?
-- How is the admin role stored?
+- Is email verification required (adds a `pending` status)?
 - Which SEO fields are stored versus derived (server-side rendering via D-005a makes derived values easy)?
-- Is an admin audit log needed?
+- Exact audit log fields and retention.
 - What happens to the portfolio and content when a user account is deleted? (Deletion policy still requires approval.)
 
 Do not create production migrations from this conceptual document until the owner approves the schema.

@@ -76,17 +76,24 @@ This file is the decision log. Only decisions explicitly approved by the project
 - Approved by: project owner (2026-12-20)
 
 ## D-009 — Admin permissions and account status
-- Status: PROPOSED
+- Status: APPROVED (owner accepted Claude's recommendations, 2026-12-20), except email verification, which stays open.
 - Date: 2026-12-20
-- Proposal: see `ADMIN_PERMISSIONS.md` (roles, `role` column on `users`, statuses `active` and `suspended`, permission matrix, safeguards, optional audit log).
-- Required by D-006 before any admin implementation.
-- Owner decision: Pending.
+- Decision (details in `ADMIN_PERMISSIONS.md`):
+  - Roles: Visitor, User, Admin. No super-admin in MVP.
+  - Admin role stored as a `role` value on `users`; admins are created by seeder/artisan command, never by public registration.
+  - Account statuses: `active` and `suspended`. Suspended accounts cannot log in; their portfolio is hidden and excluded from the sitemap; draft/published state is preserved.
+  - Admins can view aggregates, list/search users and portfolios, suspend/reactivate, unpublish, and view portfolio content read-only. Admins cannot edit user content or passwords.
+  - Deletion of users/portfolios by admins is excluded from MVP until a deletion policy is approved.
+  - A minimal admin audit log is included in MVP.
+  - Safeguards: backend-enforced admin prefix, no self-suspension, last active admin protected, paginated lists, denial tests for every admin endpoint.
+- Open: email verification (would add a `pending` status).
+- Approved by: project owner (2026-12-20)
 
 ## Remaining open questions
-1. Admin permission matrix (D-006): proposal delivered in `ADMIN_PERMISSIONS.md` (D-009), awaiting owner decision.
-2. Account status values and effects: proposed in D-009, awaiting owner decision.
+1. (Resolved) Admin permissions: see D-009.
+2. (Resolved) Account status values and effects: see D-009.
 3. When the single portfolio is created (at registration or on first use) and how the initial slug is chosen.
-4. Email verification required for MVP?
+4. Email verification required for MVP? (adds a `pending` status if yes)
 5. Contact messages in or out of MVP?
 6. Supported languages.
 7. Production file storage, hosting and deployment (Node.js availability no longer blocks the SEO approach).

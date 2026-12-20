@@ -11,7 +11,7 @@ All notable project and documentation changes should be recorded here.
 - `REQUIREMENTS.md`: SEO, Admin Dashboard, one-portfolio rule, out-of-scope items, acceptance criteria 9 to 12.
 - `DEVELOPMENT_PLAN.md`: approval gate, Phase 0 tasks, admin and SEO phases, future section. Owner's Khmer note kept.
 - `ARCHITECTURE.md` and `API_DOCUMENTATION.md`: aligned to a single portfolio (`/portfolio`), server-rendered public pages, admin area, and Sanctum cookie auth. Admin routes are candidates only.
-- Added `ADMIN_PERMISSIONS.md` and D-009 (PROPOSED): roles, account statuses, permission matrix and safeguards for the Admin Dashboard. Not approved.
+- Added `ADMIN_PERMISSIONS.md` and D-009 (APPROVED by owner, except email verification which remains open): roles, `active`/`suspended` statuses, permission matrix, safeguards and a minimal admin audit log. Updated DATABASE_SCHEMA, REQUIREMENTS and DEVELOPMENT_PLAN accordingly.
 - No application code or database migrations created. Technology stack unchanged.
 - Created initial shared project knowledge documents.
 - Recorded proposed product scope, architecture, database concepts, API conventions, and development phases.

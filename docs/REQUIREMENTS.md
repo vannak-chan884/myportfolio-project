@@ -70,7 +70,7 @@ Rendering approach (D-005a): Laravel server-rendered public pages (Blade). See `
 
 Rules:
 - Authorization is enforced on the backend.
-- Admin permissions must be defined and approved before implementation. The exact permissions are TBD.
+- Admin permissions are defined in `ADMIN_PERMISSIONS.md` (D-009, approved): admins moderate (suspend, unpublish, read-only view) but do not edit user content; no admin deletion in MVP; minimal audit log included.
 
 ## 3. Roles
 - Visitor
@@ -113,8 +113,6 @@ Resolved:
 - ~~Is SEO required?~~ Yes (D-005). Rendering approach: Laravel server-rendered public pages (D-005a).
 
 Still open:
-- What are the admin permissions? (Must be approved before admin implementation.)
-- What are the account statuses, and what does each do to login and public visibility?
 - Should visitors be able to send contact messages?
 - Is email verification required for launch?
 - Which languages should the platform support?
