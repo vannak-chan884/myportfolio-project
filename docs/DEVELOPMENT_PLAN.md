@@ -32,7 +32,7 @@ Updated for decisions D-001, D-003, D-005, D-005a, D-006, D-007 and D-008.
 - [ ] Current-user endpoint.
 - [ ] Password reset.
 - [ ] Authorization policies and ownership tests.
-- [ ] Single-portfolio rule: UNIQUE `portfolios.user_id`, creation flow, and tests for the one-per-user rule.
+- [ ] Single-portfolio rule: UNIQUE `portfolios.user_id`, automatic draft portfolio creation at registration (D-010), and tests for the one-per-user rule.
 - [ ] Admin role and backend authorization (per D-009), with tests that non-admins are denied.
 - [ ] Account status enforcement (per the approved definition).
 

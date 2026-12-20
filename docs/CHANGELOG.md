@@ -12,6 +12,7 @@ All notable project and documentation changes should be recorded here.
 - `DEVELOPMENT_PLAN.md`: approval gate, Phase 0 tasks, admin and SEO phases, future section. Owner's Khmer note kept.
 - `ARCHITECTURE.md` and `API_DOCUMENTATION.md`: aligned to a single portfolio (`/portfolio`), server-rendered public pages, admin area, and Sanctum cookie auth. Admin routes are candidates only.
 - Added `ADMIN_PERMISSIONS.md` and D-009 (APPROVED by owner, except email verification which remains open): roles, `active`/`suspended` statuses, permission matrix, safeguards and a minimal admin audit log. Updated DATABASE_SCHEMA, REQUIREMENTS and DEVELOPMENT_PLAN accordingly.
+- Recorded D-010 (portfolio auto-created at registration in draft state, initial slug from name), D-011 (contact messages out of MVP) and D-012 (local dev storage), approved by the owner. Aligned API, schema, requirements, architecture, project context and plan. Email verification and languages remain open.
 - No application code or database migrations created. Technology stack unchanged.
 - Created initial shared project knowledge documents.
 - Recorded proposed product scope, architecture, database concepts, API conventions, and development phases.

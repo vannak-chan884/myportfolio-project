@@ -18,9 +18,8 @@ Status: Draft conventions only. Endpoints are not implemented or approved yet.
 - Password reset endpoints (framework-supported flow to be defined)
 
 ### Portfolio management (one portfolio per account, D-003)
-The owner's portfolio is resolved from the authenticated user, so no portfolio ID is accepted from the browser. Whether creation happens at registration or via `POST` is an open question.
+The owner's portfolio is resolved from the authenticated user, so no portfolio ID is accepted from the browser. The portfolio is created automatically at registration (D-010), so there is no create endpoint.
 - `GET /portfolio`
-- `POST /portfolio` (only if not auto-created; must fail if one already exists)
 - `PATCH /portfolio`
 - `DELETE /portfolio` (deletion policy to be approved)
 - `POST /portfolio/publish`

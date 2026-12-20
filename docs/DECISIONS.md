@@ -89,14 +89,31 @@ This file is the decision log. Only decisions explicitly approved by the project
 - Open: email verification (would add a `pending` status).
 - Approved by: project owner (2026-12-20)
 
+## D-010 — Portfolio creation timing and initial slug
+- Status: APPROVED (owner accepted Claude's recommendation, 2026-12-20)
+- Decision: the account's single portfolio is created automatically at registration, in `draft` state. The initial slug is derived from the user's name and made unique; the user can change it later. Slug rules (reserved words, change/redirect behavior) remain to be defined.
+- Consequences: every user always has exactly one portfolio; no "create portfolio" endpoint is needed.
+- Approved by: project owner (2026-12-20)
+
+## D-011 — Contact messages
+- Status: APPROVED (2026-12-20)
+- Decision: visitor contact messages are excluded from the MVP. No `contact_messages` table or endpoint in MVP. Users may still show their own public contact details (with visibility control).
+- Consequences: reduces spam-handling scope. Can be added later via a new decision.
+- Approved by: project owner (2026-12-20)
+
+## D-012 — File storage for development
+- Status: APPROVED (2026-12-20)
+- Decision: local disk storage for development. Production storage is decided together with hosting.
+- Approved by: project owner (2026-12-20)
+
 ## Remaining open questions
 1. (Resolved) Admin permissions: see D-009.
 2. (Resolved) Account status values and effects: see D-009.
-3. When the single portfolio is created (at registration or on first use) and how the initial slug is chosen.
+3. (Resolved) Portfolio creation and initial slug: see D-010. Slug rules (reserved words, change behavior) still to define.
 4. Email verification required for MVP? (adds a `pending` status if yes)
-5. Contact messages in or out of MVP?
+5. (Resolved) Contact messages: out of MVP, see D-011.
 6. Supported languages.
-7. Production file storage, hosting and deployment (Node.js availability no longer blocks the SEO approach).
+7. Production file storage, hosting and deployment (development storage decided in D-012).
 8. Remaining schema questions listed in `DATABASE_SCHEMA.md`.
 9. D-002 and D-004 remain PROPOSED.
 

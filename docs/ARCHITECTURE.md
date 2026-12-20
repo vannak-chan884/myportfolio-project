@@ -34,7 +34,7 @@ Public pages: a visitor requests the slug URL, Laravel loads the published portf
 - Portfolio section CRUD endpoints.
 - Public portfolio page route (server-rendered), sitemap and robots.txt.
 - Upload endpoints.
-- Contact-message endpoint (if approved).
+- (Contact-message endpoint excluded from MVP, D-011.)
 - Admin endpoints (D-006). Permissions to be defined before implementation.
 
 ## 5. Security boundaries

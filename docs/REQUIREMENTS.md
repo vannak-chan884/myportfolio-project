@@ -79,6 +79,7 @@ Rules:
 
 ## 4. Out of scope for MVP
 - Payments, subscriptions and billing (APPROVED as future scope, D-007). Extensibility should be kept in mind without adding unnecessary tables or code.
+- Visitor contact messages (D-011).
 - Theme customization and multiple templates (later-phase, unless the owner decides otherwise).
 - Admin moderation features beyond the four Admin Dashboard areas listed above are not approved.
 
@@ -111,11 +112,13 @@ Resolved:
 - ~~One portfolio per account or multiple portfolios?~~ One (D-003).
 - ~~Is an admin panel required in MVP?~~ Yes (D-006).
 - ~~Is SEO required?~~ Yes (D-005). Rendering approach: Laravel server-rendered public pages (D-005a).
+- ~~Should visitors be able to send contact messages?~~ No, out of MVP (D-011).
+- ~~When is the single portfolio created?~~ At registration, in draft state; initial slug derived from the user's name, editable (D-010).
+- ~~Image storage in development?~~ Local disk (D-012).
 
 Still open:
-- Should visitors be able to send contact messages?
 - Is email verification required for launch?
 - Which languages should the platform support?
-- Which image storage approach should be used (local in development; production provider TBD)?
+- Production image storage provider (with hosting).
 - Which template/customization controls are required in MVP?
-- When is the single portfolio created, and how is the initial slug chosen?
+- Slug rules: reserved words, change behavior and redirects.

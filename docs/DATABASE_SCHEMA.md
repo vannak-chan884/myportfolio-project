@@ -11,7 +11,7 @@ Status: Conceptual starting point only. Not approved migrations or final schema.
 - `educations`: education entries belonging to a portfolio.
 - `certificates`: certificates belonging to a portfolio.
 - `social_links`: external profile links belonging to a portfolio.
-- `contact_messages`: visitor messages, only if contact form is approved.
+- ~~`contact_messages`~~: excluded from MVP (D-011).
 - `media` or an equivalent upload reference: optional, depending on Laravel storage design.
 
 No subscription, plan, billing or payment tables are defined (D-007: future scope).
@@ -21,7 +21,7 @@ No subscription, plan, billing or payment tables are defined (D-007: future scop
 - Portfolio belongs to one user.
 - `portfolios.user_id`: foreign key to `users.id`, UNIQUE, NOT NULL.
 - Portfolio has many skills, projects, experiences, educations, certificates, and social links.
-- Portfolio may have many contact messages if the contact feature is approved.
+- The portfolio is created automatically at registration (D-010).
 - No portfolio selector is needed.
 
 ## 3. Important data rules
@@ -70,7 +70,7 @@ Still open:
 - Should project technologies be a JSON field or normalized relation?
 - How should image/media records be modeled?
 - Should section ordering and section visibility be stored in a separate table or portfolio settings?
-- When is the single portfolio created (at registration or on first use), and what is the initial slug?
+- Slug rules: reserved words, change behavior and redirects (initial slug is derived from the user's name, D-010).
 - Is email verification required (adds a `pending` status)?
 - Which SEO fields are stored versus derived (server-side rendering via D-005a makes derived values easy)?
 - Exact audit log fields and retention.

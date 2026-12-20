@@ -29,9 +29,9 @@ Build a platform where each registered user can create and manage a personal pro
 Do not silently change the stack. Propose alternatives with reasons and wait for owner approval before changing a confirmed decision.
 
 ## 5. Core product concept
-Each user account owns one or more portfolio records, unless the owner later decides to limit each account to one portfolio. Each portfolio has a public slug/URL and structured content such as profile, skills, projects, experience, education, certificates, social links, and contact details.
+Each user account owns exactly one portfolio (approved, D-003). Each portfolio has a public slug/URL and structured content such as profile, skills, projects, experience, education, certificates, social links, and contact details.
 
-The exact portfolio count, visibility rules, templates, and publishing workflow remain open decisions.
+Visibility rules, templates, and the publishing workflow details remain open decisions.
 
 ## 6. Collaboration roles
 ### ChatGPT — analyst and reviewer
