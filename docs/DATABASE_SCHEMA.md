@@ -1,10 +1,10 @@
 # Database Schema
 
-Status: Conceptual starting point only. Not approved migrations or final schema.
+Status: Conceptual starting point only. Not approved migrations or final schema. Updated for decisions D-003, D-005, D-006 and D-007 (2026-12-19) and D-005a (2026-12-20).
 
 ## 1. Core entities (proposed)
-- `users`: authentication identity and account information.
-- `portfolios`: portfolio owner, slug, title, status, theme/settings.
+- `users`: authentication identity and account information, including an account status (D-006).
+- `portfolios`: portfolio owner, slug, title, status, theme/settings, and SEO-related data (D-005).
 - `skills`: skills belonging to a portfolio.
 - `projects`: project entries belonging to a portfolio.
 - `experiences`: work history belonging to a portfolio.
@@ -14,11 +14,15 @@ Status: Conceptual starting point only. Not approved migrations or final schema.
 - `contact_messages`: visitor messages, only if contact form is approved.
 - `media` or an equivalent upload reference: optional, depending on Laravel storage design.
 
-## 2. Relationship proposal
-- User has one portfolio (Portfolio belongs to one user  portfolios.user_id: - Foreign key to users.id - UNIQUE constraint - NOT NULL).
-- Portfolio belongs to user.
+No subscription, plan, billing or payment tables are defined (D-007: future scope).
+
+## 2. Relationship (APPROVED, D-003)
+- User has exactly one portfolio (one-to-one).
+- Portfolio belongs to one user.
+- `portfolios.user_id`: foreign key to `users.id`, UNIQUE, NOT NULL.
 - Portfolio has many skills, projects, experiences, educations, certificates, and social links.
 - Portfolio may have many contact messages if the contact feature is approved.
+- No portfolio selector is needed.
 
 ## 3. Important data rules
 - Use primary keys and foreign keys.
@@ -32,15 +36,44 @@ Status: Conceptual starting point only. Not approved migrations or final schema.
 - Use database constraints where appropriate.
 
 ## 4. Tenant isolation
-Every portfolio-owned record must be accessed through an authorized portfolio relationship. Backend authorization must prevent one user from accessing another user's records, including by guessing IDs.
+Every portfolio-owned record must be accessed through an authorized portfolio relationship. Because each user has exactly one portfolio, the owner's portfolio can be resolved from the authenticated user, which reduces the need to trust a browser-supplied portfolio ID. Backend authorization must still prevent one user from accessing another user's records, including by guessing IDs.
 
-## 5. Pending schema questions
-- One or multiple portfolios per user?
+Admin access (D-006) is a deliberate, separately authorized exception to normal ownership checks. It must be defined by an approved permission matrix and enforced on the backend.
+
+## 5. Decision-driven data needs (PROPOSED, field details pending approval)
+
+### 5.1 Account status and admin role (D-006)
+- `users` needs a way to represent account status (for Account Status Management). The status values and their effects are not yet defined.
+- `users` needs a way to identify administrators. Whether this is a column or a separate roles structure is not decided.
+- Whether admin actions need an audit trail is not decided.
+
+### 5.2 SEO data (D-005)
+Public pages need metadata (title, description), canonical URL, Open Graph data, and structured data, and the sitemap must include only published portfolios. Possible storage, all pending approval:
+- Fields on `portfolios` for SEO title, description and share image.
+- Derived values computed from existing profile fields (no extra columns).
+- Which values are user-editable versus generated is not decided.
+- The canonical URL derives from the unique slug.
+
+### 5.3 Future subscriptions (D-007)
+- No tables or columns are added now.
+- Design note only: keep account ownership and portfolio ownership clean (`users` and `portfolios`), so a future subscription can attach to the account without reworking the portfolio schema.
+
+## 6. Pending schema questions
+Resolved by decision:
+- ~~One or multiple portfolios per user?~~ One (D-003).
+
+Still open:
 - Soft deletes required?
 - Which fields are public by default?
 - Do skills need categories or proficiency levels?
 - Should project technologies be a JSON field or normalized relation?
 - How should image/media records be modeled?
 - Should section ordering and section visibility be stored in a separate table or portfolio settings?
+- When is the single portfolio created (at registration or on first use), and what is the initial slug?
+- Which account status values exist, and how do they affect portfolio visibility?
+- How is the admin role stored?
+- Which SEO fields are stored versus derived (server-side rendering via D-005a makes derived values easy)?
+- Is an admin audit log needed?
+- What happens to the portfolio and content when a user account is deleted? (Deletion policy still requires approval.)
 
 Do not create production migrations from this conceptual document until the owner approves the schema.

@@ -8,10 +8,12 @@ This file is the decision log. Only decisions explicitly approved by the project
 - SUPERSEDED: replaced by a later decision.
 
 ## D-001 — Initial technology stack
-- Status: PROPOSED
-- Proposal: Vue.js 3 Composition API, Laravel REST API, MySQL, Tailwind CSS, Laravel Sanctum, Axios.
+- Status: APPROVED
+- Date: 2026-12-20
+- Decision: Vue.js 3 Composition API, Laravel REST API, MySQL, Tailwind CSS, Laravel Sanctum, Axios.
 - Reason: aligns with the project concept and the owner's stated technology preference.
-- Owner decision: Pending.
+- Note: Pinia and Vue Router remain as listed in PROJECT_CONTEXT (Pinia optional, confirm when needed). D-005a keeps the stack unchanged (no new framework added).
+- Approved by: project owner (2026-12-20)
 
 ## D-002 — Multi-user product model
 - Status: PROPOSED
@@ -35,8 +37,21 @@ This file is the decision log. Only decisions explicitly approved by the project
 - Decision: Public portfolios must be SEO-friendly.
 - Requirements: Unique metadata, canonical URLs, Open Graph,
   sitemap, robots.txt and structured data where appropriate.
-- Rendering strategy: OPEN — evaluate SSR or pre-rendering.
-- Owner decision: SEO is required; rendering technology remains pending.
+- Rendering strategy: see D-005a.
+- Owner decision: SEO is required.
+
+### D-005a — Public page rendering approach for SEO
+- Status: APPROVED (owner delegated the choice to Claude on 2026-12-20; owner may overrule during PR review)
+- Date: 2026-12-20
+- Context: options were compared in `SEO_RENDERING_OPTIONS.md`. Public pages are created at runtime, so build-time prerendering does not fit. Production hosting (Node.js availability) is undecided.
+- Decision: Option E. Laravel serves public portfolio pages as server-rendered HTML (Blade), including metadata, canonical URL, Open Graph, structured data, sitemap and robots.txt. The Vue 3 SPA is used for authentication, dashboard, editor and admin.
+- Consequences:
+  - No Node.js server is required in production. The approved stack is unchanged.
+  - Public page content is rendered server-side from the same data layer, not by the Vue SPA.
+  - Editor preview should open the owner-only server-rendered draft page (same template, to avoid drift). Exact design to be confirmed in ARCHITECTURE.md.
+  - Public pages need minimal JavaScript only. Public template customization later is done in Blade.
+  - Revisit (new decision, supersede) if Node.js hosting is confirmed and richer interactive public templates are required.
+- Approved by: project owner (delegated to Claude, 2026-12-20)
 
 ## D-006 — Admin Dashboard
 - Status: APPROVED
@@ -52,6 +67,24 @@ This file is the decision log. Only decisions explicitly approved by the project
 - MVP: No payment processing or paid-plan enforcement.
 - Architecture: Avoid decisions that prevent future plan integration.
 - Future possibilities: Free, Pro and Premium plans.
+
+## D-008 — Sanctum authentication pattern
+- Status: APPROVED
+- Date: 2026-12-20
+- Decision: Laravel Sanctum cookie-based SPA authentication, with the Vue frontend and the Laravel API on the same domain.
+- Consequences: CSRF cookie flow and same-site cookie configuration are required.
+- Approved by: project owner (2026-12-20)
+
+## Remaining open questions
+1. Admin permission matrix (D-006): what each admin action is allowed, whether a super-admin tier exists, and how the admin role is stored.
+2. Account status values and effects: can a suspended user log in, and does suspension hide the portfolio publicly (and from the sitemap)?
+3. When the single portfolio is created (at registration or on first use) and how the initial slug is chosen.
+4. Email verification required for MVP?
+5. Contact messages in or out of MVP?
+6. Supported languages.
+7. Production file storage, hosting and deployment (Node.js availability no longer blocks the SEO approach).
+8. Remaining schema questions listed in `DATABASE_SCHEMA.md`.
+9. D-002 and D-004 remain PROPOSED.
 
 ## Decision template
 ### D-XXX — Title
