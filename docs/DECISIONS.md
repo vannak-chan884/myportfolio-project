@@ -75,9 +75,16 @@ This file is the decision log. Only decisions explicitly approved by the project
 - Consequences: CSRF cookie flow and same-site cookie configuration are required.
 - Approved by: project owner (2026-12-20)
 
+## D-009 — Admin permissions and account status
+- Status: PROPOSED
+- Date: 2026-12-20
+- Proposal: see `ADMIN_PERMISSIONS.md` (roles, `role` column on `users`, statuses `active` and `suspended`, permission matrix, safeguards, optional audit log).
+- Required by D-006 before any admin implementation.
+- Owner decision: Pending.
+
 ## Remaining open questions
-1. Admin permission matrix (D-006): what each admin action is allowed, whether a super-admin tier exists, and how the admin role is stored.
-2. Account status values and effects: can a suspended user log in, and does suspension hide the portfolio publicly (and from the sitemap)?
+1. Admin permission matrix (D-006): proposal delivered in `ADMIN_PERMISSIONS.md` (D-009), awaiting owner decision.
+2. Account status values and effects: proposed in D-009, awaiting owner decision.
 3. When the single portfolio is created (at registration or on first use) and how the initial slug is chosen.
 4. Email verification required for MVP?
 5. Contact messages in or out of MVP?
