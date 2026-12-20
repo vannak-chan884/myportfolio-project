@@ -21,9 +21,9 @@ Updated for decisions D-001, D-003, D-005, D-005a, D-006, D-007 and D-008.
 
 ## Phase 1 — Foundation
 - [ ] Initialize Laravel backend.
-- [ ] Initialize Vue 3 frontend.
+- [x] Initialize Vue 3 frontend (`frontend/`, Vite, Vue Router; 2026-12-20).
 - [ ] Configure MySQL and environment variables.
-- [ ] Configure Tailwind CSS and Axios.
+- [x] Configure Tailwind CSS and Axios (Axios client prepared for Sanctum cookies; verified end-to-end only once the backend exists).
 - [ ] Configure Sanctum using the selected deployment pattern.
 - [ ] Add health check and basic automated tests.
 
